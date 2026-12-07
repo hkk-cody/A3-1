@@ -6,6 +6,9 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 
+# 테스트 이미지 (재배포하지 않음, README의 다운로드 방법 참고)
+images/
+
 # OS / 에디터
 .DS_Store
 .idea/

@@ -198,7 +198,7 @@ def order_points(pts):
 
 **힌트**
 - 허용: `sorted()`, `np.argsort`, `np.sum`, `np.diff`, `np.arctan2`. 금지: `scipy.spatial`, `shapely`.
-- 이미지 좌표계는 y가 아래로 커집니다. 손 계산으로 TL의 $x+y$가 가장 작은지 직접 확인해 봅니다.
+- 이미지 좌표계는 y가 아래로 커집니다. 손 계산으로 TL의 `x + y`가 가장 작은지 직접 확인해 봅니다.
 - 45도로 돌린 마름모 좌표(LEARNING_GUIDE 7절 예시)를 반드시 테스트 입력에 넣습니다.
 
 **확인 방법**
