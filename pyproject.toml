@@ -1,0 +1,9 @@
+[project]
+name = "a3-1-doc-scanner"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.4",
+    "numpy>=1.20",
+    "opencv-python>=4.5",
+]
