@@ -5,10 +5,31 @@
 
 ## 환경 준비
 
+[uv](https://docs.astral.sh/uv/)로 관리합니다. Python 3.10 이상이 필요하며, 없으면 uv가 자동으로 내려받습니다.
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install opencv-python numpy matplotlib
+uv sync                      # .venv 생성 + pyproject.toml/uv.lock 기준으로 패키지 설치
+uv run python scanner.py     # 가상환경 활성화 없이 실행
+```
+
+패키지 추가는 `uv add <패키지>`로 합니다.
+
+## 디렉토리 구조
+
+```text
+A3-1/
+├── scanner.py        # 메인 앱: 경로 입력 → 5개 창 + 트랙바
+├── geometry.py       # 꼭짓점 정렬 등 직접 구현한 기하 함수
+├── eda.py            # 히스토그램 분석
+├── evaluate.py       # 20장 일괄 처리
+├── REPORT.md         # 분석 보고서
+├── conditions.csv    # 촬영 조건 기록
+├── images/           # 테스트 이미지 20장 (git 제외, 아래 방법으로 다운로드)
+├── results/          # 스캔 결과 이미지 (scanned_001.jpg ...)
+├── docs/             # 학습 가이드
+├── subject.md        # 과제 안내
+├── pyproject.toml    # 의존성 목록
+└── uv.lock           # 고정된 패키지 버전
 ```
 
 ## 테스트 데이터
