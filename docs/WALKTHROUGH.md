@@ -30,7 +30,7 @@ flowchart LR
 **목표**: 허용된 라이브러리만으로 OpenCV 창이 뜨는 환경을 만듭니다.
 
 **할 일**
-1. 저장소 루트에서 `uv sync`를 실행합니다. Python 3.10 이상의 `.venv`가 만들어지고 `pyproject.toml`에 적힌 opencv-python, numpy, matplotlib가 설치됩니다(과제 조건: Python 3.8 이상, opencv-python>=4.5, numpy>=1.20 / 선택: matplotlib>=3.3, seaborn). 스크립트는 `uv run python scanner.py`처럼 실행합니다.
+1. 저장소 루트에서 `uv sync`를 실행합니다. Python 3.10 이상의 `.venv`가 만들어지고 `pyproject.toml`에 적힌 opencv-python, numpy, matplotlib가 설치됩니다(과제 조건: Python 3.8 이상, opencv-python>=4.5, numpy>=1.20 / 선택: matplotlib>=3.3, seaborn). 스크립트는 프로젝트 루트에서 `uv run python src/scanner.py images/easy_01.png`처럼 실행합니다.
 2. 폴더 구조를 잡습니다(권장).
 
 ```text
@@ -39,10 +39,11 @@ A3-1/
 ├── pyproject.toml    # 의존성 목록 (uv)
 ├── uv.lock           # 고정된 패키지 버전
 ├── docs/
-├── scanner.py        # 메인 앱: 경로 입력 → 5개 창 + 트랙바
-├── geometry.py       # 꼭짓점 정렬 등 직접 구현한 기하 함수
-├── eda.py            # 히스토그램 분석
-├── evaluate.py       # 20장 일괄 처리
+├── src/              # 소스 코드 (프로젝트 루트에서 실행)
+│   ├── scanner.py    # 메인 앱: 경로 입력 → 5개 창 + 트랙바
+│   ├── geometry.py   # 꼭짓점 정렬 등 직접 구현한 기하 함수
+│   ├── eda.py        # 히스토그램 분석
+│   └── evaluate.py   # 20장 일괄 처리
 ├── images/           # 원본 20장
 ├── conditions.csv    # 촬영 조건 기록
 ├── results/          # scanned_001.jpg ...

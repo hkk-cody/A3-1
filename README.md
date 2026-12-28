@@ -9,7 +9,7 @@
 
 ```bash
 uv sync                      # .venv 생성 + pyproject.toml/uv.lock 기준으로 패키지 설치
-uv run python scanner.py     # 가상환경 활성화 없이 실행
+uv run python src/scanner.py images/easy_01.png   # 가상환경 활성화 없이 실행
 ```
 
 패키지 추가는 `uv add <패키지>`로 합니다.
@@ -18,10 +18,11 @@ uv run python scanner.py     # 가상환경 활성화 없이 실행
 
 ```text
 A3-1/
-├── scanner.py        # 메인 앱: 경로 입력 → 5개 창 + 트랙바
-├── geometry.py       # 꼭짓점 정렬 등 직접 구현한 기하 함수
-├── eda.py            # 히스토그램 분석
-├── evaluate.py       # 20장 일괄 처리
+├── src/              # 소스 코드 (프로젝트 루트에서 실행)
+│   ├── scanner.py    # 메인 앱: 경로 입력 → 5개 창 + 트랙바
+│   ├── geometry.py   # 꼭짓점 정렬 등 직접 구현한 기하 함수
+│   ├── eda.py        # 히스토그램 분석
+│   └── evaluate.py   # 20장 일괄 처리
 ├── REPORT.md         # 분석 보고서
 ├── conditions.csv    # 촬영 조건 기록
 ├── images/           # 테스트 이미지 20장 (git 제외, 아래 방법으로 다운로드)
