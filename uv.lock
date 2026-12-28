@@ -22,7 +22,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "matplotlib", specifier = ">=3.4" },
+    { name = "matplotlib", specifier = ">=3.5" },
     { name = "numpy", specifier = ">=1.20" },
     { name = "opencv-python", specifier = ">=4.5" },
 ]

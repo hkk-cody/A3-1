@@ -3,7 +3,7 @@ name = "a3-1-doc-scanner"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = [
-    "matplotlib>=3.4",
+    "matplotlib>=3.5",
     "numpy>=1.20",
     "opencv-python>=4.5",
 ]
