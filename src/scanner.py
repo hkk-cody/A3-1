@@ -14,6 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+CONTROLS = "Controls"  # 트랙바를 붙일 창 이름
+
 
 def load_image(path: str | Path) -> np.ndarray | None:
     """이미지 경로를 받아 BGR NumPy 배열을 반환한다. 실패하면 None을 반환한다.
@@ -69,6 +71,56 @@ def print_image_info(image: np.ndarray, label: str = "이미지") -> None:
     )
 
 
+def preprocess(image: np.ndarray, ksize: int) -> np.ndarray:
+    """BGR 이미지를 그레이스케일로 바꾸고 블러를 적용한다. ksize는 양의 홀수.
+
+    입력 (H, W, 3) → 출력 (H, W)
+    """
+    # TODO 1: 그레이스케일로 변환한다. (cv2.cvtColor)
+    # TODO 2: 가우시안 블러를 적용해 반환한다. (cv2.GaussianBlur)
+    raise NotImplementedError("preprocess를 채워 주세요")
+
+
+def detect_edges(blurred: np.ndarray, low: int, high: int) -> np.ndarray:
+    """Canny로 엣지를 찾는다. 엣지는 255, 나머지는 0인 (H, W) 배열을 반환한다."""
+    # TODO 3: Canny 결과를 반환한다. (cv2.Canny)
+    raise NotImplementedError("detect_edges를 채워 주세요")
+
+
+def create_controls() -> None:
+    """블러와 Canny 값을 조절하는 트랙바 3개를 만든다."""
+    cv2.namedWindow(CONTROLS)
+    # TODO 4: 트랙바 3개를 만든다. (cv2.createTrackbar)
+    #   이름            초기값   최댓값
+    #   "Blur Kernel"   2       10      (위치 2 → 커널 크기 5)
+    #   "Canny Low"     50      255
+    #   "Canny High"    150     255
+    raise NotImplementedError("create_controls를 채워 주세요")
+
+
+def read_controls() -> tuple[int, int, int]:
+    """트랙바의 현재 값을 읽어 (ksize, low, high)로 반환한다."""
+    # TODO 5: 트랙바 3개의 값을 읽는다. (cv2.getTrackbarPos)
+    # TODO 6: 블러 트랙바 위치(0, 1, 2, ...)를 홀수 커널 크기(1, 3, 5, ...)로 바꾼다.
+    raise NotImplementedError("read_controls를 채워 주세요")
+
+
+def run_viewer(image: np.ndarray) -> None:
+    """트랙바 값에 따라 전처리와 엣지 결과를 계속 갱신해 보여 준다. q를 누르면 끝난다."""
+    create_controls()
+    cv2.imshow("Original", image)
+
+    while True:
+        # TODO 7: 트랙바 값을 읽고, 전처리한 뒤, 엣지를 찾는다. (위에서 만든 함수 3개 사용)
+        # TODO 8: 결과를 "Preprocessed", "Edges" 창에 보여 준다. (cv2.imshow)
+
+        # waitKey를 호출해야 창이 실제로 그려진다.
+        if cv2.waitKey(30) & 0xFF == ord("q"):
+            break
+
+    cv2.destroyAllWindows()
+
+
 def parse_args() -> argparse.Namespace:
     """CLI 인자를 파싱한다."""
     parser = argparse.ArgumentParser(description="OpenCV 문서 스캐너")
@@ -77,7 +129,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    """이미지를 불러와 배열 정보와 처리용 축소본 정보를 출력한다."""
+    """이미지를 불러와 정보를 출력하고, 축소본으로 조절 창을 띄운다."""
     args = parse_args()
     image_path = Path(args.image_path)
 
@@ -97,6 +149,8 @@ def main() -> None:
     resized, scale = resize_for_processing(image, max_side=800)
     print_image_info(resized, label="처리용 축소본")
     print(f"[축소 비율] scale={scale:.4f}")
+
+    run_viewer(resized)
 
 
 if __name__ == "__main__":
