@@ -29,7 +29,7 @@ def analyze(image: np.ndarray) -> tuple[float, float, np.ndarray]:
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     counts, _ = np.histogram(gray, bins=256, range=(0, 256))
     # 픽셀 수로 나눠 비율로 바꾸면 크기가 다른 사진끼리 비교할 수 있다.
-    return float(gray.mean()), float(gray.std()), counts / gray.size
+    return gray.mean(), gray.std(), counts / gray.size
 
 
 def analyze_all() -> list[dict]:
@@ -86,6 +86,7 @@ def group_histogram(rows: list[dict], group: str) -> np.ndarray:
 
 def plot_groups(rows: list[dict], path: Path) -> None:
     """쉬운 케이스와 어려운 케이스 3그룹을 하나씩 겹쳐 비교하는 그래프를 저장한다."""
+    # 막대 32개의 경계 위치 33개: [0, 8, 16, ..., 248, 256]
     edges = np.arange(0, 257, 8)
     easy = group_histogram(rows, EASY_GROUP)
 
@@ -95,8 +96,12 @@ def plot_groups(rows: list[dict], path: Path) -> None:
     for ax, group in zip(axes, HARD_GROUPS):
         ax.stairs(easy, edges, color="#257de0", linewidth=2, label=EASY_GROUP)
         ax.stairs(
-            group_histogram(rows, group), edges,
-            color="#191919", linewidth=2, linestyle="--", label=group,
+            group_histogram(rows, group),
+            edges,
+            color="#191919",
+            linewidth=2,
+            linestyle="--",
+            label=group,
         )
         ax.set_title(f"{EASY_GROUP} vs {group}")
         ax.set_xlabel("Brightness (0 = black, 255 = white)")
