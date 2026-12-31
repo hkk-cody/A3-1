@@ -14,6 +14,20 @@ uv run python src/scanner.py images/easy_01.png   # 가상환경 활성화 없�
 
 패키지 추가는 `uv add <패키지>`로 합니다.
 
+### uv를 쓸 수 없는 경우
+
+Python 3.10 이상이 설치되어 있다면 `venv`와 `pip`로 실행할 수 있습니다.
+
+```bash
+python3 --version             # 3.10 이상인지 확인
+python3 -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install "opencv-python>=4.5" "numpy>=1.20" "matplotlib>=3.5"
+python src/scanner.py images/easy_01.png
+```
+
+이후 다른 명령도 `uv run`을 빼고 실행합니다. 이 방법은 `uv.lock`을 쓰지 않으므로 설치되는 패키지 버전이 다를 수 있습니다.
+
 ## 디렉토리 구조
 
 ```text
